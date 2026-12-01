@@ -1,21 +1,65 @@
-// Année automatique dans le pied de page
 document.getElementById("year").textContent = new Date().getFullYear();
-
-// Lueur qui suit la souris
-const glow = document.querySelector(".glow");
-window.addEventListener("pointermove", (e) => {
-  glow.style.setProperty("--x", e.clientX + "px");
-  glow.style.setProperty("--y", e.clientY + "px");
-});
-
-// Bordure sous la barre de navigation après un scroll
-const nav = document.querySelector(".nav");
-window.addEventListener("scroll", () => {
-  nav.classList.toggle("scrolled", window.scrollY > 10);
-}, { passive: true });
-
-// Apparition des sections au scroll
-const reveals = document.querySelectorAll(".reveal");
+ 
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ 
+/* Terminal : modifie les lignes ici */
+const lines = [
+  { cmd: "whoami", out: "nacim fenniche" },
+  { cmd: "cat formation.txt", out: "BTS SIO - option SISR" },
+  { cmd: "systemctl status portfolio", out: "active (running)" }
+];
+const term = document.getElementById("terminal");
+ 
+function render(done, current) {
+  term.innerHTML = done + current + '<span class="cursor"></span>';
+}
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+ 
+async function runTerminal() {
+  if (reduceMotion) {
+    term.textContent = lines.map((l) => "$ " + l.cmd + "\n" + l.out).join("\n");
+    return;
+  }
+  await wait(1500);
+  let done = "";
+  for (const l of lines) {
+    const prompt = "$ ";
+    for (let i = 0; i <= l.cmd.length; i++) {
+      render(done, prompt + l.cmd.slice(0, i));
+      await wait(55);
+    }
+    await wait(350);
+    done += prompt + l.cmd + "\n" + l.out + "\n";
+    render(done, "");
+    await wait(450);
+  }
+}
+runTerminal();
+ 
+/* Glitch aléatoire sur la lettre et le nom */
+const glitchTargets = document.querySelectorAll(".letter, .glitch");
+function glitchOnce() {
+  glitchTargets.forEach((el) => el.classList.add("glitching"));
+  setTimeout(() => glitchTargets.forEach((el) => el.classList.remove("glitching")), 180);
+}
+if (!reduceMotion) {
+  (function loop() {
+    setTimeout(() => { glitchOnce(); loop(); }, 2500 + Math.random() * 4000);
+  })();
+}
+ 
+/* Inclinaison de la lettre selon la souris */
+const letter = document.querySelector(".letter");
+if (!reduceMotion) {
+  window.addEventListener("pointermove", (e) => {
+    const x = e.clientX / window.innerWidth - 0.5;
+    const y = e.clientY / window.innerHeight - 0.5;
+    letter.style.setProperty("--ry", x * 14 + "deg");
+    letter.style.setProperty("--rx", -y * 10 + "deg");
+  });
+}
+ 
+/* Apparition des sections au scroll */
 const revealObserver = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
     if (entry.isIntersecting) {
@@ -24,11 +68,10 @@ const revealObserver = new IntersectionObserver((entries) => {
     }
   });
 }, { threshold: 0.15 });
-reveals.forEach((el) => revealObserver.observe(el));
-
-// Lien actif dans le menu selon la section visible
+document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
+ 
+/* Lien actif dans le menu */
 const links = document.querySelectorAll(".nav nav a");
-const sections = [...links].map((a) => document.querySelector(a.getAttribute("href")));
 const spy = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
     if (entry.isIntersecting) {
@@ -36,24 +79,8 @@ const spy = new IntersectionObserver((entries) => {
     }
   });
 }, { rootMargin: "-40% 0px -55% 0px" });
-sections.forEach((s) => s && spy.observe(s));
-
-// Texte tapé dans le hero : modifiez la liste
-const words = ["SISR (réseaux et systèmes)", "SLAM (développement)"];
-const typed = document.getElementById("typed");
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-if (reduceMotion) {
-  typed.textContent = words[0];
-} else {
-  let w = 0, i = 0, deleting = false;
-  function tick() {
-    const word = words[w];
-    typed.textContent = word.slice(0, i);
-    if (!deleting && i < word.length) { i++; setTimeout(tick, 70); }
-    else if (!deleting) { deleting = true; setTimeout(tick, 1800); }
-    else if (i > 0) { i--; setTimeout(tick, 35); }
-    else { deleting = false; w = (w + 1) % words.length; setTimeout(tick, 300); }
-  }
-  setTimeout(tick, 1200);
-}
+links.forEach((a) => {
+  const s = document.querySelector(a.getAttribute("href"));
+  if (s) spy.observe(s);
+});
+ 
