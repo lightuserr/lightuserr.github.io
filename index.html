@@ -3,15 +3,101 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mon portfolio — BTS SIO</title>
+<title>Votre prénom — Portfolio BTS SIO</title>
+<meta name="description" content="Portfolio d'un étudiant en BTS SIO : projets, compétences et contact.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div class="glow" aria-hidden="true"></div>
+ 
+<header class="nav">
+  <a class="logo" href="#accueil">Votre prénom</a>
+  <nav aria-label="Navigation principale">
+    <a href="#apropos">À propos</a>
+    <a href="#competences">Compétences</a>
+    <a href="#projets">Projets</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+ 
 <main>
-<h1>Portfolio de Nacim </h1>
-<p>Étudiant·e en première année de BTS SIO.</p>
-<p>Je sais maintenant publier une mise à jour avec Git.</p>
-<a href="https://www.onisep.fr/">Découvrir les formations</a>
+  <section class="hero" id="accueil">
+    <p class="hero-intro">Bonjour, je suis</p>
+    <h1 class="hero-title">
+      <span class="line"><span>Votre prénom</span></span>
+      <span class="line"><span>Votre nom.</span></span>
+    </h1>
+    <p class="hero-role">Étudiant en BTS SIO, option <span id="typed" aria-live="off"></span><span class="caret" aria-hidden="true"></span></p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#projets">Voir mes projets</a>
+      <a class="btn btn-ghost" href="#contact">Me contacter</a>
+    </div>
+  </section>
+ 
+  <section id="apropos" class="section reveal">
+    <h2>À propos</h2>
+    <p class="lead">Étudiant en première année de BTS Services informatiques aux organisations, je m'intéresse aux réseaux, aux systèmes et au développement.</p>
+    <p>Écrivez ici 2 ou 3 phrases : ce qui vous a amené à l'informatique, ce que vous aimez faire et ce que vous cherchez (stage, alternance, poursuite d'études).</p>
+  </section>
+ 
+  <section id="competences" class="section reveal">
+    <h2>Compétences</h2>
+    <div class="skills">
+      <article class="skill">
+        <h3>Systèmes et réseaux</h3>
+        <ul class="tags"><li>Linux</li><li>Windows Server</li><li>TCP/IP</li><li>Active Directory</li></ul>
+      </article>
+      <article class="skill">
+        <h3>Développement</h3>
+        <ul class="tags"><li>HTML / CSS</li><li>JavaScript</li><li>Python</li><li>SQL</li></ul>
+      </article>
+      <article class="skill">
+        <h3>Outils</h3>
+        <ul class="tags"><li>Git / GitHub</li><li>VirtualBox</li><li>VS Code</li></ul>
+      </article>
+    </div>
+  </section>
+ 
+  <section id="projets" class="section reveal">
+    <h2>Projets</h2>
+    <div class="projects">
+      <a class="project" href="https://github.com/IDENTIFIANT" target="_blank" rel="noopener">
+        <h3>Portfolio en ligne</h3>
+        <p>Site statique hébergé avec GitHub Pages, mis à jour avec Git.</p>
+        <span class="project-meta">HTML · CSS · JavaScript</span>
+      </a>
+      <a class="project" href="#" >
+        <h3>Titre de votre projet</h3>
+        <p>Décrivez en une phrase le besoin, ce que vous avez fait et le résultat.</p>
+        <span class="project-meta">Technologies utilisées</span>
+      </a>
+      <a class="project" href="#">
+        <h3>Titre de votre projet</h3>
+        <p>Décrivez en une phrase le besoin, ce que vous avez fait et le résultat.</p>
+        <span class="project-meta">Technologies utilisées</span>
+      </a>
+    </div>
+  </section>
+ 
+  <section id="contact" class="section reveal">
+    <h2>Contact</h2>
+    <p class="lead">Un stage, une alternance, une question ? Écrivez-moi.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="mailto:votre.adresse@exemple.fr">Envoyer un e-mail</a>
+      <a class="btn btn-ghost" href="https://github.com/IDENTIFIANT" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/VOTRE-PROFIL" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </section>
 </main>
+ 
+<footer class="footer">
+  <p>© <span id="year">2026</span> Votre prénom Votre nom</p>
+</footer>
+ 
+<script src="script.js"></script>
 </body>
 </html>
+ 
